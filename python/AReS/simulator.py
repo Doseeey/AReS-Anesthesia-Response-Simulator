@@ -380,6 +380,36 @@ class Simulator:
                                     seed_disturbance,
                                     worst_case)
 
+    def init_simulation_from_generator(self, generator: PatientGenerator, t_sim, t_s=5,
+                                    opiates=None, blood_sampling=None,
+                                    internal_states=None,
+                                    output_init=None,
+                                    pk_models=None,
+                                    pd_models=None,
+                                    interaction=None,
+                                    doh_measure=None,
+                                    stimuli=None,
+                                    volume_status=None,
+                                    bring_to_maintenance=False,
+                                    seed_variability=None,
+                                    seed_disturbance=None,
+                                    worst_case=False):
+        
+        data = generator.generate()
+        self.init_simulation_from_data(data, t_sim, t_s, opiates, blood_sampling,
+                            internal_states,
+                            output_init,
+                            pk_models,
+                            pd_models,
+                            interaction,
+                            doh_measure,
+                            stimuli,
+                            volume_status,
+                            bring_to_maintenance,
+                            seed_variability,
+                            seed_disturbance,
+                            worst_case)
+
     def init_simulation_from_data(self, data, t_sim, t_s=5,
                                   opiates=None, blood_sampling=None,
                                   internal_states=None,
